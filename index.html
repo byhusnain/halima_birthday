@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Halima — Birthday Keepsake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f1ec;
+      --card: #fffdfb;
+      --ink: #2b1d22;
+      --muted: #766168;
+      --wine: #6b2339;
+      --wine-dark: #4c1526;
+      --blush: #f2e4e6;
+      --champagne: #f5ead8;
+      --gold: #c7a25b;
+      --line: rgba(107, 35, 57, 0.14);
+      --shadow: 0 20px 50px rgba(59, 24, 35, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #fbf6f2 0%, var(--bg) 65%, #efe5dc 100%);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .urdu {
+      font-family: "Noto Nastaliq Urdu", serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.25;
+    }
+
+    .serif { font-family: "Cormorant Garamond", serif; }
+    .script { font-family: "Great Vibes", cursive; }
+
+    /* Falling Petals & Flowers Layer */
+    #petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .petal-item {
+      position: absolute;
+      top: -80px;
+      will-change: transform, opacity;
+      animation: petalFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -60px, 0) rotate(0deg) scale(var(--scale, 1));
+        opacity: 0;
+      }
+      12% { opacity: 0.92; }
+      50% {
+        transform: translate3d(var(--sway, 45px), 52vh, 0) rotate(190deg) scale(var(--scale, 1));
+        opacity: 0.92;
+      }
+      88% { opacity: 0.85; }
+      100% {
+        transform: translate3d(calc(var(--sway, 45px) * -0.5), 112vh, 0) rotate(380deg) scale(var(--scale, 1));
+        opacity: 0;
+      }
+    }
+
+    /* Confetti */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 6px;
+      border-radius: 2px;
+      animation: confettiDrop var(--cdur, 2.8s) ease-out forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--cx, 0px), 105vh, 0) rotate(720deg); opacity: 0; }
+    }
+
+    /* Shell */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card-frame {
+      background: var(--card);
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Lock Screen */
+    .lock-wrap {
+      padding: 30px 24px 26px;
+      text-align: center;
+    }
+
+    .portrait-box {
+      width: 176px;
+      height: 214px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      padding: 6px;
+      background: linear-gradient(145deg, #ead6b3, #fffdf9, #d8b578);
+      box-shadow: 0 12px 28px rgba(107, 35, 57, 0.14);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .portrait-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 17px;
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 46px;
+      font-weight: 600;
+      color: var(--wine);
+      margin: 4px 0 14px;
+      line-height: 1.05;
+    }
+
+    .date-pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .pill-cream { background: var(--champagne); color: #6e5227; }
+    .pill-rose { background: var(--blush); color: var(--wine); }
+    .pill-forever { background: #f4efeb; color: var(--muted); border: 1px solid var(--line); }
+
+    .pass-label {
+      margin: 22px 0 10px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .pass-box {
+      position: relative;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .pass-input {
+      width: 100%;
+      height: 58px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(107, 35, 57, 0.22);
+      background: #fff;
+      text-align: center;
+      font-size: 22px;
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      color: var(--wine);
+      outline: none;
+      padding: 0 48px;
+    }
+
+    .pass-input:focus { border-color: var(--wine); box-shadow: 0 0 0 4px rgba(107, 35, 57, 0.08); }
+
+    .eye-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 0 18px;
+    }
+
+    .btn-wine {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      background: linear-gradient(135deg, var(--wine), var(--wine-dark));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(107, 35, 57, 0.25);
+    }
+
+    .btn-wine:active { transform: scale(0.99); }
+
+    .shake { animation: shakeX 0.35s ease; }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .lock-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    /* Sticky Top Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 241, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px 12px;
+      margin: -16px -14px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mini img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+
+    .brand-mini .title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1.05;
+    }
+
+    .brand-mini .sub {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .icon-actions { display: flex; gap: 8px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--blush);
+      color: var(--wine);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-btn.active { background: var(--wine); color: #fff; }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 999px;
+      padding: 9px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--wine);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(107, 35, 57, 0.22);
+    }
+
+    /* Song 4-Line Ticker */
+    .song-bar {
+      background: #fffdfb;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .song-line {
+      font-size: 12px;
+      color: var(--wine);
+      font-weight: 600;
+    }
+
+    .song-meta {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Page 1: Letter */
+    .letter-pad { padding: 24px 20px 28px; text-align: center; }
+    .letter-photo {
+      width: 240px;
+      height: 300px;
+      margin: 0 auto 16px;
+      border-radius: 22px;
+      padding: 6px;
+      background: linear-gradient(145deg, #ead6b3, #fff, #d8b578);
+    }
+    .letter-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 17px;
+    }
+
+    .chapter-tag {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 14px 0 6px;
+    }
+
+    .letter-head-urdu {
+      font-size: 27px;
+      color: var(--wine);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .letter-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 4px;
+      margin: 10px 0 18px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .letter-body {
+      font-size: 21px;
+      color: var(--ink);
+      text-align: right;
+      white-space: pre-line;
+    }
+
+    .sig-box {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .sig-name {
+      font-size: 42px;
+      color: var(--wine);
+      line-height: 1.1;
+    }
+
+    /* Page 2: Poetry */
+    .poetry-head { text-align: center; padding: 10px 6px 14px; }
+    .poetry-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 40px;
+      color: var(--wine);
+      margin: 4px 0;
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0 16px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active { border-color: var(--gold); background: var(--champagne); color: #5b3f14; }
+
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .poetry-slide {
+      flex: 0 0 92%;
+      scroll-snap-align: center;
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+      min-height: 540px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .poetry-slide.gold-frame {
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 4px rgba(199, 162, 91, 0.22), var(--shadow);
+    }
+
+    .poetry-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(7px) brightness(0.92);
+      transform: scale(1.08);
+    }
+
+    .poetry-scrim {
+      position: relative;
+      z-index: 2;
+      min-height: 540px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(255,253,251,0.58) 0%, rgba(255,253,251,0.88) 45%, rgba(255,253,251,0.94) 100%);
+    }
+
+    .slide-top { display: flex; justify-content: space-between; align-items: center; }
+    .badge-num {
+      background: rgba(255,255,255,0.9);
+      color: var(--wine);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .poetry-text {
+      font-size: 23px;
+      color: var(--ink);
+      text-align: center;
+      white-space: pre-line;
+      margin: 14px 0;
+    }
+
+    .poetry-en {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .nav-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Page 3: Duas & Gift */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item {
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .tl-1 { background: #f7f2ed; }
+    .tl-2 { background: #f6e7ea; }
+    .tl-3 { background: #fbf1dc; }
+    .tl-4 { background: #faf7f4; }
+
+    .tl-date { font-size: 11px; letter-spacing: 0.16em; color: var(--muted); font-weight: 700; }
+    .tl-title { font-family: "Cormorant Garamond", serif; font-size: 24px; color: var(--wine); font-weight: 700; }
+
+    .dua-card {
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: center;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #fff, #faf3f4);
+    }
+
+    .dua-num { font-family: "Cormorant Garamond", serif; font-size: 28px; color: var(--wine); font-weight: 700; }
+    .dua-open-text { font-size: 21px; color: var(--ink); display: none; }
+    .dua-card.open .dua-closed { display: none; }
+    .dua-card.open .dua-open-text { display: block; }
+
+    .candle-box { text-align: center; padding: 10px 0; }
+    .flame {
+      width: 24px;
+      height: 36px;
+      margin: 0 auto -4px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff7b2 10%, #ff9f1c 58%, #e63946 100%);
+      box-shadow: 0 0 24px rgba(255, 165, 0, 0.8);
+      animation: flicker 0.25s infinite alternate;
+    }
+    .candle-off .flame { display: none; }
+
+    @keyframes flicker {
+      from { transform: scale(0.95) rotate(-2deg); }
+      to { transform: scale(1.06) rotate(2deg); }
+    }
+
+    .candle-body {
+      width: 68px;
+      height: 92px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #b87a8d, #7f4759);
+      position: relative;
+    }
+
+    .dark-surprise {
+      background: linear-gradient(165deg, #1b1216, #110b0e);
+      color: #fff6ec;
+      border-radius: 26px;
+      padding: 24px 18px;
+      text-align: center;
+      border: 1px solid rgba(216, 181, 120, 0.35);
+      box-shadow: 0 24px 55px rgba(15, 7, 10, 0.35);
+    }
+
+    .surprise-frame {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(216, 181, 120, 0.65);
+      cursor: pointer;
+      margin: 16px 0;
+    }
+
+    .surprise-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .surprise-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(18, 10, 14, 0.68);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .surprise-frame.revealed img { filter: blur(9px) brightness(0.65); transform: scale(1.06); }
+    .surprise-frame.revealed .surprise-overlay { opacity: 1; }
+
+    .btn-gold {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, #e5c484, #b98e46);
+      color: #241508;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 8, 12, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fffdfb;
+      border-radius: 26px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px 20px;
+      text-align: center;
+      border: 1px solid var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div id="petals-layer"></div>
+  <div id="confetti-layer"></div>
+
+  <audio id="bgAudio" src="song.mp3" loop preload="auto"></audio>
+
+  <main class="app-shell">
+    <!-- LOCK SCREEN -->
+    <section id="lockScreen" class="card-frame lock-wrap">
+      <div class="portrait-box" onclick="document.getElementById('photo1Input').click()" title="Photo 1">
+        <img id="lockPhoto" src="photo1.jpg" alt="Halima" />
+      </div>
+      <input type="file" id="photo1Input" accept="image/*" hidden />
+
+      <div class="eyebrow">A Private Keepsake For</div>
+      <div class="hero-name">Halima</div>
+
+      <div class="date-pills">
+        <span class="pill pill-cream">01 JAN 2022</span>
+        <span class="pill pill-rose">26 SEP 2025</span>
+      </div>
+      <div class="date-pills">
+        <span class="pill pill-forever">FOREVER</span>
+      </div>
+
+      <div class="pass-label">Enter Secret Passcode</div>
+      <div class="pass-box" id="passBox">
+        <input id="passInput" class="pass-input" type="text" inputmode="numeric" maxlength="5" value="26/09" autocomplete="off" />
+        <button id="toggleEye" class="eye-btn" type="button" aria-label="Toggle passcode">👁</button>
+      </div>
+      <div class="hint-text">Hint: Our engagement date (DD/MM)</div>
+
+      <button id="unlockBtn" class="btn-wine" type="button">Unlock Our Story →</button>
+
+      <div class="lock-footer">Private Birthday Edition</div>
+    </section>
+
+    <!-- MAIN WEBSITE -->
+    <section id="mainApp" style="display: none;">
+      <header class="sticky-header">
+        <div class="header-top">
+          <div class="brand-mini">
+            <img id="headerPhoto" src="photo1.jpg" alt="Halima" onclick="document.getElementById('photo1Input').click()" />
+            <div>
+              <div class="title">For Halima</div>
+              <div class="sub">Birthday Keepsake</div>
+            </div>
+          </div>
+          <div class="icon-actions">
+            <button id="audioBtn" class="icon-btn" type="button" title="Play / Pause Song">🔊</button>
+            <button id="lockBtn" class="icon-btn" type="button" title="Lock Website">🔒</button>
+          </div>
+        </div>
+        <nav class="tabs-bar">
+          <button class="tab-btn active" data-page="letter" type="button">1. Letter</button>
+          <button class="tab-btn" data-page="poetry" type="button">2. Poetry</button>
+          <button class="tab-btn" data-page="duas" type="button">3. Duas &amp; Gift</button>
+        </nav>
+      </header>
+
+      <div class="song-bar">
+        <div id="songTicker" class="song-line urdu">یہ عشق تو خودغرض ہے، کرتا ہے من مرضیاں</div>
+        <div class="song-meta">Ishqa · 4 Lines</div>
+      </div>
+
+      <!-- PAGE 1: LETTER -->
+      <section id="page-letter" class="card-frame letter-pad">
+        <div class="letter-photo" onclick="document.getElementById('photo2Input').click()" title="Photo 2">
+          <img id="letterPhoto" src="photo2.jpg" alt="Halima Portrait" />
+        </div>
+        <input type="file" id="photo2Input" accept="image/*" hidden />
+
+        <div class="pill pill-rose" style="display:inline-block;">Birthday Edition</div>
+        <div class="chapter-tag">Chapter I — The Letter</div>
+        <div class="letter-head-urdu urdu">آج کا دن صرف تمہاری مسکراہٹ کے نام ❤️</div>
+
+        <div class="letter-meta-row">
+          <span>♡ FROM THE HEART</span>
+          <span class="pill pill-cream">26 / 09 / 2025</span>
+        </div>
+
+        <div class="letter-body urdu">حلیمہ، سالگرہ بہت بہت مبارک ہو! ❤️
+
+پتا ہے، کبھی کبھی سوچتا ہوں کہ یکم جنوری 2022 سے لے کر آج تک کتنا کچھ بدل گیا، مگر ایک چیز آج بھی ویسی ہی ہے، تم میرے لیے کتنی خاص ہو۔ اُس دن سے شروع ہونے والا ہمارا سفر اور پھر 26 ستمبر 2025 کو ہماری منگنی، یہ سب میری زندگی کی ایسی یادیں ہیں جنہیں میں ہمیشہ اپنے دل کے قریب رکھوں گا۔ میری بس یہی خواہش ہے کہ تم ہمیشہ خوش رہو، تمہارے چہرے پر مسکراہٹ رہے اور زندگی تمہیں ایسے خوبصورت لمحے دے جنہیں تم ہمیشہ یاد رکھو۔ میں شاید ہر بار اپنے جذبات ٹھیک سے بیان نہ کر پاؤں، لیکن اتنا ضرور جانتا ہوں کہ تم میری زندگی کا بہت خوبصورت حصہ ہو۔ اللہ کرے ہمارا ساتھ ہمیشہ قائم رہے اور آنے والی ہر سالگرہ ہم ایک ساتھ منائیں۔ ❤️</div>
+
+        <div class="sig-box">
+          <div class="eyebrow">Always Yours</div>
+          <div class="sig-name script">Husnain Nawaz</div>
+        </div>
+
+        <button class="btn-wine" style="margin-top:18px;" type="button" onclick="goPage('poetry')">Next: Poetry →</button>
+      </section>
+
+      <!-- PAGE 2: POETRY -->
+      <section id="page-poetry" style="display:none;">
+        <div class="poetry-head">
+          <div class="chapter-tag">Chapter II — Selected Verse</div>
+          <div class="poetry-title">Poetry For You</div>
+          <div class="hint-text" style="margin:0;">Side par scroll karein — Poetry 1 ke saath hi Poetry 2 hai →</div>
+          <div class="toolbar-row">
+            <button class="chip-btn" type="button" onclick="scrollPoetry(0)">&lt; Poetry 1</button>
+            <button class="chip-btn" type="button" onclick="scrollPoetry(1)">Poetry 2 &gt;</button>
+            <button id="goldFrameBtn" class="chip-btn" type="button">☀ Gold Frame</button>
+          </div>
+        </div>
+
+        <div id="poetryTrack" class="carousel-track">
+          <article class="poetry-slide" data-slide>
+            <div class="poetry-bg" style="background-image:url('photo1.jpg');"></div>
+            <div class="poetry-scrim">
+              <div class="slide-top">
+                <span class="badge-num">Poetry No. 1</span>
+                <button class="chip-btn" type="button" onclick="toggleSave(this)">♡ Save</button>
+              </div>
+              <div class="poetry-text urdu">تُم جِس خواب میں آنکھیں کھولو
+اُس کا رُوپ اَمر ہو
+تُم جِس رنگ کا کپڑا پہنو
+وہ موسم کا رَنگ ہو
+تُم جِس پھول کو ہنس کر دیکھو
+کبھی نہ وہ مُرجھائے
+تُم جِس حَرف پہ اُنگلی رَکھ دو
+وہ رَوشن ہو جائے</div>
+              <div class="poetry-en">“May every dream you open your eyes to be timeless.”</div>
+            </div>
+          </article>
+
+          <article class="poetry-slide" data-slide>
+            <div class="poetry-bg" style="background-image:url('photo1.jpg');"></div>
+            <div class="poetry-scrim">
+              <div class="slide-top">
+                <span class="badge-num">Poetry No. 2</span>
+                <button class="chip-btn" type="button" onclick="toggleSave(this)">♡ Save</button>
+              </div>
+              <div class="poetry-text urdu">ایسا سناٹا کہ جیسے ہو سکوتِ صحرا
+ایسی تاریکی کہ آنکھوں نے دہائی دی ہے
+جانے زنداں سے ادھر کون سے منظر ہوں گے
+مجھ کو دیوار ہی دیوار دکھائی دی ہے
+دور اک فاختہ بولی ہے بہت دور کہیں
+پہلی آواز محبت کی سنائی دی ہے</div>
+              <div class="poetry-en">“And in the quietest distance, the first voice of love.”</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="nav-pair">
+          <button class="btn-ghost" type="button" onclick="goPage('letter')">← Back to Letter</button>
+          <button class="btn-wine" type="button" onclick="goPage('duas')">Next: Duas &amp; Gift →</button>
+        </div>
+      </section>
+
+      <!-- PAGE 3: DUAS & GIFT -->
+      <section id="page-duas" style="display:none;">
+        <div class="section-card" style="text-align:center;">
+          <div class="chapter-tag">Chapter III — Duas &amp; Gift</div>
+          <div class="poetry-title">Our Journey &amp; Prayers</div>
+          <div class="urdu" style="font-size:20px;color:var(--muted);">کچھ یادیں، دل سے نکلی دعائیں اور تمہارے لیے ایک پیارا سا تحفہ</div>
+        </div>
+
+        <div class="section-card">
+          <div class="poetry-title" style="font-size:30px;margin-bottom:12px;">🗓 Our Timeline</div>
+          <div class="timeline-item tl-1">
+            <div class="tl-date">01 JAN 2022</div>
+            <div class="tl-title">The Beginning</div>
+            <div class="urdu" style="font-size:19px;">ہمارے خوبصورت سفر کی پہلی شروعات</div>
+          </div>
+          <div class="timeline-item tl-2">
+            <div class="tl-date">26 SEP 2025</div>
+            <div class="tl-title">Engagement Day</div>
+            <div class="urdu" style="font-size:19px;">سب سے یادگار اور مبارک دن</div>
+          </div>
+          <div class="timeline-item tl-3">
+            <div class="tl-date">TODAY</div>
+            <div class="tl-title">Halima's Birthday</div>
+            <div class="urdu" style="font-size:19px;">تمہاری مسکراہٹ اور خوشیوں کا دن</div>
+          </div>
+          <div class="timeline-item tl-4">
+            <div class="tl-date">IN SHA ALLAH SOON</div>
+            <div class="tl-title">Forever Together</div>
+            <div class="urdu" style="font-size:19px;">ہماری شادی اور پوری زندگی ساتھ</div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="poetry-title" style="font-size:30px;margin-bottom:6px;">♡ Three Duas From My Heart</div>
+          <div class="pill pill-rose" style="display:inline-block;margin-bottom:14px;">Tap to Open</div>
+
+          <div class="dua-card" onclick="this.classList.toggle('open')">
+            <div class="dua-closed">
+              <div class="dua-num">01</div>
+              <div style="font-weight:700;color:var(--wine);">First Dua</div>
+              <div class="hint-text" style="margin:4px 0 0;">Tap to read</div>
+            </div>
+            <div class="dua-open-text urdu">
+              <div class="eyebrow" style="margin-bottom:6px;">Dua 01</div>
+              یا اللہ حلیمہ کی زندگی کو ہمیشہ سکون، عافیت اور بے شمار خوشیوں سے بھر دے، اور ہر آنے والا دن اس کے لیے پچھلے دن سے بہتر ہو۔ آمین
+            </div>
+          </div>
+
+          <div class="dua-card" onclick="this.classList.toggle('open')">
+            <div class="dua-closed">
+              <div class="dua-num">02</div>
+              <div style="font-weight:700;color:var(--wine);">Second Dua</div>
+              <div class="hint-text" style="margin:4px 0 0;">Tap to read</div>
+            </div>
+            <div class="dua-open-text urdu">
+              <div class="eyebrow" style="margin-bottom:6px;">Dua 02</div>
+              اللہ تمہیں ہر نظرِ بد اور ہر غم سے محفوظ رکھے، تمہاری ہر جائز خواہش پوری کرے اور یہ خوبصورت مسکراہٹ ہمیشہ قائم رہے۔ آمین
+            </div>
+          </div>
+
+          <div class="dua-card" onclick="this.classList.toggle('open')">
+            <div class="dua-closed">
+              <div class="dua-num">03</div>
+              <div style="font-weight:700;color:var(--wine);">Special Dua</div>
+              <div class="hint-text" style="margin:4px 0 0;">Tap to read</div>
+            </div>
+            <div class="dua-open-text urdu">
+              <div class="eyebrow" style="margin-bottom:6px;">Dua 03 · Forever</div>
+              یا اللہ! ہمیں بہت جلد نکاح کے بابرکت بندھن میں باندھ دے، میری جلدی تم سے شادی ہو جائے اور ہم دونوں ہمیشہ محبت، عزت اور سکون کے ساتھ اکٹھے رہیں۔ آمین
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card candle-box" id="candleSection">
+          <div class="poetry-title" style="font-size:32px;">Make a Birthday Wish</div>
+          <div class="hint-text">Close your eyes, make a wish, and blow out the candle.</div>
+          <div class="flame"></div>
+          <div class="candle-body"></div>
+          <button id="candleBtn" class="chip-btn" style="padding:12px 22px;font-size:14px;" type="button">💨 Blow the Candle</button>
+          <div id="candleDua" class="urdu" style="display:none;font-size:22px;color:var(--wine);margin-top:14px;">آمین! اللہ تمہاری ہر دعا اور ہر خواہش قبول فرمائے ❤️</div>
+        </div>
+
+        <div class="dark-surprise">
+          <div class="eyebrow" style="color:#e5c484;">Final Surprise</div>
+          <div class="poetry-title" style="color:#fff6ec;font-size:36px;">One Last Thought For You</div>
+          <div class="urdu" style="font-size:21px;color:#f4e6d8;">تمہاری تصویر پر کلک کرو تو ایک خاص شعر سامنے آئے گا ❤️</div>
+
+          <div id="surpriseFrame" class="surprise-frame" onclick="this.classList.toggle('revealed')">
+            <img id="surprisePhoto" src="photo2.jpg" alt="Halima Final" />
+            <div class="surprise-overlay">
+              <div class="eyebrow" style="color:#e5c484;">For You</div>
+              <div class="urdu" style="font-size:22px;color:#fff;margin:8px 0;">تیری ہنسی میں عجب سا سکون ملتا ہے
+جیسے شام ڈھلے کسی مسافر کو چھاؤں ملتی ہے</div>
+              <div class="script" style="font-size:28px;color:#e5c484;">Always Yours</div>
+              <div style="font-size:12px;opacity:0.85;">(Tap again to hide)</div>
+            </div>
+          </div>
+
+          <button id="finalWishBtn" class="btn-gold" type="button">🎁 Open Final Wish</button>
+
+          <div class="sig-box" style="border-color:rgba(216,181,120,0.25);">
+            <div class="eyebrow" style="color:#e5c484;">With Love</div>
+            <div class="sig-name script" style="color:#e5c484;">Husnain Nawaz</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">For Halima · 01 Jan 2022 &amp; 26 Sep 2025</div>
+    </section>
+  </main>
+
+  <div id="wishModal" class="modal-backdrop" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-card">
+      <div class="eyebrow" style="color:var(--gold);">A Sweet Surprise</div>
+      <div class="poetry-title" style="font-size:34px;">Happy Birthday, Halima</div>
+      <div class="urdu" style="font-size:20px;margin:10px 0 18px;">ہماری منگنی اور ہر خوبصورت وعدے کے ساتھ، میری دعا ہے کہ تمہاری زندگی ہمیشہ روشنی، محبت اور سکون سے بھری رہے۔ ❤️</div>
+      <button class="btn-wine" type="button" onclick="document.getElementById('wishModal').classList.remove('open')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Realistic SVG Rose Petals & Whole Flowers
+    (function spawnPetals() {
+      const layer = document.getElementById("petals-layer");
+      const variants = [
+        `<svg width="24" height="28" viewBox="0 0 24 28"><path d="M12 1C19 5 23 13 20 22C16 27 8 27 4 22C1 13 5 5 12 1Z" fill="#b82948"/><path d="M12 3C16 8 17 16 12 25" stroke="#85172f" stroke-width="1.2" fill="none" opacity="0.5"/></svg>`,
+        `<svg width="26" height="24" viewBox="0 0 26 24"><path d="M3 10C7 2 18 1 23 8C25 14 19 22 11 22C5 22 1 16 3 10Z" fill="#e5738c"/></svg>`,
+        `<svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#d94a6a"/><circle cx="20" cy="20" r="9" fill="#b32444"/><circle cx="20" cy="20" r="5" fill="#7d132c"/></svg>`,
+        `<svg width="32" height="32" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#f3a6b8"/><circle cx="20" cy="20" r="8" fill="#d65c79"/><circle cx="20" cy="20" r="4" fill="#9c2542"/></svg>`
+      ];
+
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement("div");
+        el.className = "petal-item";
+        el.innerHTML = variants[i % variants.length];
+        el.style.left = (Math.random() * 96) + "%";
+        el.style.setProperty("--dur", (7.5 + Math.random() * 6.5) + "s");
+        el.style.setProperty("--delay", (-Math.random() * 10) + "s");
+        el.style.setProperty("--sway", (Math.random() > 0.5 ? 1 : -1) * (25 + Math.random() * 45) + "px");
+        el.style.setProperty("--scale", (0.75 + Math.random() * 0.55).toFixed(2));
+        layer.appendChild(el);
+      }
+    })();
+
+    // Auto-slash Passcode 26/09
+    const passInput = document.getElementById("passInput");
+    const passBox = document.getElementById("passBox");
+    const lockScreen = document.getElementById("lockScreen");
+    const mainApp = document.getElementById("mainApp");
+    const audio = document.getElementById("bgAudio");
+    const audioBtn = document.getElementById("audioBtn");
+
+    passInput.addEventListener("input", () => {
+      let digits = passInput.value.replace(/\D/g, "").slice(0, 4);
+      if (digits.length > 2) digits = digits.slice(0, 2) + "/" + digits.slice(2);
+      passInput.value = digits;
+    });
+
+    document.getElementById("toggleEye").addEventListener("click", () => {
+      passInput.type = passInput.type === "password" ? "text" : "password";
+    });
+
+    function unlockSite() {
+      if (passInput.value.trim() === "26/09") {
+        lockScreen.style.display = "none";
+        mainApp.style.display = "block";
+        audio.play().then(() => audioBtn.classList.add("active")).catch(() => {});
+      } else {
+        passBox.classList.remove("shake");
+        void passBox.offsetWidth;
+        passBox.classList.add("shake");
+      }
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", unlockSite);
+    passInput.addEventListener("keydown", (e) => { if (e.key === "Enter") unlockSite(); });
+
+    // Lock again
+    document.getElementById("lockBtn").addEventListener("click", () => {
+      audio.pause();
+      audioBtn.classList.remove("active");
+      mainApp.style.display = "none";
+      lockScreen.style.display = "block";
+    });
+
+    // Audio Toggle
+    audioBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(() => audioBtn.classList.add("active")).catch(() => {});
+      } else {
+        audio.pause();
+        audioBtn.classList.remove("active");
+      }
+    });
+
+    // 4-Line Lyric Ticker
+    const syncedLines = [
+  { time: 0,  text: "یہ عشق تو خودغرض ہے، کرتا ہے من مرضیاں" },
+  { time: 8,  text: "نہ خواہشیں نہ سفارشیں، نہ سنتا ہے ارزیاں" },
+  { time: 16, text: "تیرے جو دیوانے ہوئے، خود سے بیگانے ہوئے" },
+  { time: 24, text: "آ میرے ساتھیا، تیرا ہے شکریہ" }
+];
+const songTickerEl = document.getElementById("songTicker");
+function updateSyncedLyrics() {
+  const t = audio.currentTime || 0;
+  let active = syncedLines[0].text;
+  for (let i = 0; i < syncedLines.length; i++) {
+    if (t >= syncedLines[i].time) active = syncedLines[i].text;
+  }
+  if (songTickerEl.textContent !== active) songTickerEl.textContent = active;
+}
+audio.addEventListener("timeupdate", updateSyncedLyrics);
+audio.addEventListener("seeked", updateSyncedLyrics);
+audio.addEventListener("loadedmetadata", updateSyncedLyrics);
+
+    // Tabs
+    function goPage(name) {
+      ["letter", "poetry", "duas"].forEach((p) => {
+        document.getElementById("page-" + p).style.display = p === name ? "block" : "none";
+      });
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => goPage(btn.dataset.page));
+    });
+
+    // Poetry helpers
+    function scrollPoetry(index) {
+      const track = document.getElementById("poetryTrack");
+      const slides = track.querySelectorAll("[data-slide]");
+      if (slides[index]) slides[index].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    document.getElementById("goldFrameBtn").addEventListener("click", function () {
+      this.classList.toggle("active");
+      document.querySelectorAll("[data-slide]").forEach((s) => s.classList.toggle("gold-frame"));
+    });
+
+    function toggleSave(btn) {
+      const saved = btn.textContent.includes("♥");
+      btn.textContent = saved ? "♡ Save" : "♥ Saved";
+    }
+
+    // Candle + Confetti
+    const candleSection = document.getElementById("candleSection");
+    const candleBtn = document.getElementById("candleBtn");
+    const candleDua = document.getElementById("candleDua");
+
+    function burstConfetti() {
+      const layer = document.getElementById("confetti-layer");
+      const colors = ["#6b2339", "#d8b578", "#e5738c", "#f4d35e", "#2b1d22"];
+      for (let i = 0; i < 45; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti-piece";
+        c.style.left = (Math.random() * 100) + "%";
+        c.style.background = colors[i % colors.length];
+        c.style.setProperty("--cx", ((Math.random() - 0.5) * 180) + "px");
+        c.style.setProperty("--cdur", (2 + Math.random() * 1.8) + "s");
+        layer.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }
+    }
+
+    candleBtn.addEventListener("click", () => {
+      const isOff = candleSection.classList.toggle("candle-off");
+      candleBtn.textContent = isOff ? "🕯 Light Again" : "💨 Blow the Candle";
+      candleDua.style.display = isOff ? "block" : "none";
+      if (isOff) burstConfetti();
+    });
+
+    // Final Wish Modal
+    document.getElementById("finalWishBtn").addEventListener("click", () => {
+      document.getElementById("wishModal").classList.add("open");
+      burstConfetti();
+    });
+
+    // Optional manual photo swap if someone tests without local files
+    function bindSwap(inputId, targets) {
+      document.getElementById(inputId).addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        targets.forEach((el) => {
+          if (el.tagName === "IMG") el.src = url;
+          else el.style.backgroundImage = `url('${url}')`;
+        });
+      });
+    }
+
+    bindSwap("photo1Input", [
+      document.getElementById("lockPhoto"),
+      document.getElementById("headerPhoto"),
+      ...document.querySelectorAll(".poetry-bg")
+    ]);
+
+    bindSwap("photo2Input", [
+      document.getElementById("letterPhoto"),
+      document.getElementById("surprisePhoto")
+    ]);
+  </script>
+</body>
+</html>
