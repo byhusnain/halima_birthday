@@ -649,15 +649,32 @@
       }
     }
 
-    // Audio windows: 0:18-0:53 (18s-53s), then 1:30-1:54 (90s-114s)
-    const SEGMENTS = [{ start: 18, end: 53 }, { start: 90, end: 114 }];
-    let segIdx = 0;
+    // Audio windows: 0:18-0:53 (18s-53s), then 1:30-1:54 (90s-114s) — continuous loop
+const SEGMENTS = [
+  { start: 18, end: 53 },
+  { start: 90, end: 114 }
+];
+let segIdx = 0;
 
-    function playHypeAudio() {
-      const seg = SEGMENTS[segIdx];
-      audio.currentTime = seg.start;
-      audio.play().then(() => audioBtn.classList.add("active")).catch(() => {});
-    }
+function playHypeAudio() {
+  const seg = SEGMENTS[segIdx];
+  audio.loop = false;
+  audio.currentTime = seg.start;
+  audio.play().then(() => audioBtn.classList.add("active")).catch(() => {});
+}
+
+audio.addEventListener("timeupdate", () => {
+  const seg = SEGMENTS[segIdx];
+  if (audio.currentTime >= seg.end - 0.15) {
+    segIdx = (segIdx + 1) % SEGMENTS.length;
+    playHypeAudio();
+  }
+});
+
+audio.addEventListener("ended", () => {
+  segIdx = (segIdx + 1) % SEGMENTS.length;
+  playHypeAudio();
+});
 
     audio.addEventListener("timeupdate", () => {
       const seg = SEGMENTS[segIdx];
